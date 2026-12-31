@@ -42,7 +42,7 @@ const dq=()=>document.querySelectorAll('.dq button').forEach(b=>b.setAttribute('
 const v=i=>$('#'+i)?.value.trim()??'',kwota=k=>{const n=num(k.replace(/(kr|nok)/i,'').replace(/[.](?=\d{3}(\D|$))/g,''));return n>=0?n:NaN};
 const F={
  async rzecz(f){const k0=f.dataset.k,id=+f.dataset.v||0,k=k0==='note'||k0==='idea'?($('#fi').checked?'idea':'note'):k0,p=f.querySelector('[name=p]:checked')?.value??'',b=f.querySelector('.go');
-  if(k==='buy'){const L=v('ft').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;undoable(()=>L.forEach(y=>S.items.push({id:S.id++,k:'task',z:1,t:cap(y),p:'dom',s:0,d:''})));fin();return toast('Na liście zakupów: '+L.length,1)}
+  if(k==='buy'){const L=v('ft').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);if(!L.length)return;const{n,j}=noweZ(L);dopZ(n);fin();return toast(n.length?'Dopisane: '+n.length+(j.length?'. Już na liście: '+j.join(', '):''):'Już na liście: '+j.join(', '),n.length?1:0)}
   const x={t:v('ft'),p};
   if(k==='task')Object.assign(x,{d:v('fd'),h:v('fd')?v('fh'):'',x:v('fx')},{});
   if(k==='task'){x.r=v('fr')||undefined;if(x.r&&!x.d)x.d=T;if(!id&&!x.h&&x.d===$('#fd').defaultValue){const z=zdanie(x.t);if(z)Object.assign(x,z,{r:z.r||x.r})}}if(k==='dok')Object.assign(x,{day:v('fd'),x:v('fx')});if(k==='ev')Object.assign(x,{d:v('fd'),h:v('fh'),x:v('fx')});
@@ -57,7 +57,7 @@ const F={
  kart(f){const t=v('nk'),id=f.dataset.v;if(!t)return;const z=zdanie(t);undoable(()=>{const x={id:S.id++,k:'task',t:cap(t),p:arg,s:0,d:'',...z};S.items.push(x);wstaw(x,id);karty(arg,id).forEach((y,i)=>y.o=y===x?1e6:i)});draw();$('#nk').focus({preventScroll:true});toast(z?'Karta dodana: '+opis(z):'Karta dodana',1)},
  lk(){const t=v('ln');if(!t)return;cicho();undoable(()=>(by(arg).l??=[]).push({t:cap(t)}));draw();$('#ln').focus({preventScroll:true})},
  task(){const t=v('nt');if(!t)return;const z=zdanie(t);undoable(()=>S.items.unshift({id:S.id++,k:'task',t:cap(t),p:arg,s:0,d:'',...z}));draw();$('#nt').focus({preventScroll:true});toast(z?'Dodane: '+opis(z):'Dodane',1)},
- shop(){const L=v('zk').split(',').map(x=>x.trim()).filter(Boolean);if(!L.length)return;undoable(()=>L.forEach(y=>S.items.push({id:S.id++,k:'task',z:1,t:cap(y),p:'dom',s:0,d:''})));draw();$('#zk').focus({preventScroll:true});toast('Dopisane',1)},
+ shop(){const L=v('zk').split(',').map(x=>x.trim()).filter(Boolean);if(!L.length)return;const{n,j}=noweZ(L);dopZ(n);draw();$('#zk').focus({preventScroll:true});toast((n.length?'Dopisane':'')+(j.length?(n.length?'. ':'')+'Już na liście: '+j.join(', '):''),n.length?1:0)},
  brest(){let d;try{d=JSON.parse(v('bk'));if(!d.po_drodze||d.dane?.v!==1||!Array.isArray(d.dane.items)||!Array.isArray(d.dane.pr))throw 0}catch{return toast('To nie wygląda na pełną kopię organizera. Nic nie zmieniłam.')}undoable(()=>S=up(d.dane));theme();hist=[];go('home');toast('Dane z kopii wczytane',1)},
  cell(){const x=v('fx');undoable(()=>ark()[cell]=x);draw();toast(`${cell}: ${show(cell)||'puste'}`,1)},node(){const t=v('dn');undoable(()=>nod().find(n=>n.id===node).t=t);draw();toast('Nazwa zmieniona',1)},
  mem(f){const t=v('m'+f.dataset.v);if(!t)return toast('Pusty wpis? Użyj przycisku Usuń.');undoable(()=>S.mem.find(m=>m.id===+f.dataset.v).t=t);draw();toast('Zmienione',1)},memadd(){const t=v('ma');undoable(()=>S.mem.push({id:S.id++,t,src:'Wpis ręczny, '+fd(T),p:arg,priv:true}));draw();toast('Zapamiętane jako prywatne',1)},
