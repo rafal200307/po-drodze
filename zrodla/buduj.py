@@ -6,7 +6,7 @@ st='\n'.join([cut(' cell(v)',',xlsx:()')+',',cut(' aud(v)','\n offl()'),cut(' of
 import hashlib,json,os,base64
 GLOS=json.dumps([[n,os.path.getsize('glos/'+n),hashlib.sha256(open('glos/'+n,'rb').read()).hexdigest()] for n in['kod.js','silnik.wasm','gosia.bin']])
 b64=lambda n:base64.b64encode(open('src/zosia/'+n,'rb').read()).decode()
-ZI='const ZI='+json.dumps({**{k:'data:image/webp;base64,'+b64(k+'.webp') for k in['portret','A','E','O','U','oczy']},'gif':'data:image/gif;base64,'+b64('slucha.gif')})+';\n'
+ZI='const ZI='+json.dumps({**{k:'data:image/webp;base64,'+b64(k+'.webp') for k in['portret','a1','a2','a3','a4','a5','u1','u2','u3','oczy']},'gif':'data:image/gif;base64,'+b64('slucha.gif')})+';\n'
 js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),ZI+s('3c_usta.js'),s('3a_gosia.js').replace('@@GLOS@@',GLOS),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
 import base64
 foto=base64.b64encode(open('src/gory.jpg','rb').read()).decode()
