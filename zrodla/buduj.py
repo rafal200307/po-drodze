@@ -3,7 +3,7 @@ s=lambda n:open('src/'+n).read()
 old=s('_A.js')
 def cut(a,b): i=old.index(a);j=old.index(b,i);return old[i:j].rstrip()
 st='\n'.join([cut(' cell(v)',',xlsx:()')+',',cut(' aud(v)','\n offl()'),cut(' offl()','\n shopclr'),' '+cut('rate(v){','\n deaf('),cut(' deaf()','\n start()')]).replace('go(x.v)','A.go(x.v)')
-js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3_glos.js'),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
+js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3_glos.js'),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
 import base64
 foto=base64.b64encode(open('src/gory.jpg','rb').read()).decode()
 h=f'''<!DOCTYPE html>
@@ -14,7 +14,7 @@ h=f'''<!DOCTYPE html>
 <style>
 {s('styl.css').replace('@@FOTO@@',foto)}</style></head><body>
 <div id="app"><main id="m"><p class="pad" style="padding-top:40px">Otwieram organizer…</p></main></div>
-<div id="toast" role="status"></div><button id="dod" data-a="add" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button><nav id="nav" aria-label="Główne miejsca"></nav>
+<div id="toast" role="status"></div><button id="dod" data-a="add" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button><div id="grac" role="group" aria-label="Odtwarzacz"></div><nav id="nav" aria-label="Główne miejsca"></nav>
 <script>
 {{
 {js}

@@ -1,5 +1,5 @@
 // Strona otwiera się z pamięci telefonu, a w tle pobiera nowszą wersję na następne otwarcie.
-const C='po-drodze-1a1a281bbb',F=['./','index.html','manifest.json','ikona.png'];
+const C='po-drodze-392ab1aa2d',F=['./','index.html','manifest.json','ikona.png'];
 const wez=c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})));
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(wez).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('po-drodze-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
