@@ -35,4 +35,4 @@ def wydaj(kat,nazwa):
   open(kat+'/manifest.json','w').write(json.dumps(j,ensure_ascii=False,indent=1)+'\n')
   shutil.copy('pwa/sw.js',kat+'/offline.js')  # sw.js zostaje tylko dla telefonow z wersja 18 i 19
   if kat!='pwa':shutil.copy('pwa/ikona.png',kat+'/ikona.png')
-wydaj('pwa','Po drodze');wydaj('podglad','Próba 21')
+wydaj('pwa','Po drodze');wydaj('podglad','Próba 22')
