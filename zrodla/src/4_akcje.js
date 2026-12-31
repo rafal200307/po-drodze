@@ -90,4 +90,4 @@ addEventListener('pointerup',e=>{if(!dr||e.pointerId!==dr.p)return;if(!dr.g)retu
 addEventListener('click',e=>{if(e.timeStamp-poDrag<350&&e.target.closest?.('.board')){e.stopPropagation();e.preventDefault()}},true);
 /* Po powrocie do aplikacji odświeżam godzinę i dzień, ale nie ruszam otwartych formularzy. */
 let ost='';const swiez=()=>{if(document.hidden||!['home','cal'].includes(r)||ost===T+teraz())return;ost=iso(new Date())+teraz();const y=scrollY;draw();scrollTo(0,y)};document.addEventListener('visibilitychange',swiez);setInterval(swiez,1000);
-theme();miara();addEventListener('resize',()=>{miara();zmiesc()});odzysk().then(clean);if(window.claude?.use)Promise.resolve(window.claude.use('downloads')).then(x=>{saveD=x||null;if(r==='set')draw()}).catch(()=>{});
+theme();miara();addEventListener('resize',()=>{miara();zmiesc()});addEventListener('load',()=>{miara();zmiesc()});odzysk().then(clean);if(window.claude?.use)Promise.resolve(window.claude.use('downloads')).then(x=>{saveD=x||null;if(r==='set')draw()}).catch(()=>{});
