@@ -1,0 +1,9 @@
+# Serwer Zosi na Cloudflare. Bez kluczy: OPENAI_API_KEY i HASLO wpisuje się w panelu Cloudflare jako „Secret”.
+name = "zosia"
+main = "zosia-serwer.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
