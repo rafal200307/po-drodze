@@ -100,3 +100,4 @@ h1{font-size:1.75rem}h1,.nh h2{hyphens:manual;-webkit-hyphens:manual}.nh{gap:10p
 .suw input{-webkit-appearance:none;appearance:none}.suw input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.suw input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--sea);border:0}.skr{margin-top:14px}.kaf4.skr{padding-bottom:6px}
 @media(min-width:560px){#grac{bottom:10px}.gra #dod{bottom:78px}.gra #toast{bottom:80px}}
 .wys{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9375rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;max-height:46vh;overflow:auto}
+.kaf4 button,.kaf4 a{gap:8px;padding:8px 9px;font-size:calc(1rem*var(--kt,1))}.kaf4 span{overflow-wrap:normal;min-width:0}
