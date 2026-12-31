@@ -3,7 +3,9 @@ s=lambda n:open('src/'+n).read()
 old=s('_A.js')
 def cut(a,b): i=old.index(a);j=old.index(b,i);return old[i:j].rstrip()
 st='\n'.join([cut(' cell(v)',',xlsx:()')+',',cut(' aud(v)','\n offl()'),cut(' offl()','\n shopclr'),' '+cut('rate(v){','\n deaf('),cut(' deaf()','\n start()')]).replace('go(x.v)','A.go(x.v)')
-js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
+import hashlib,json,os
+GLOS=json.dumps([[n,os.path.getsize('glos/'+n),hashlib.sha256(open('glos/'+n,'rb').read()).hexdigest()] for n in['kod.js','silnik.wasm','gosia.bin']])
+js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3a_gosia.js').replace('@@GLOS@@',GLOS),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
 import base64
 foto=base64.b64encode(open('src/gory.jpg','rb').read()).decode()
 h=f'''<!DOCTYPE html>
@@ -23,7 +25,7 @@ h=f'''<!DOCTYPE html>
 '''
 open('index.html','w').write(h);open('/tmp/x.js','w').write('{'+js+'}')
 import hashlib,json,os,shutil
-CSP="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"
+CSP="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"
 def wydaj(kat,nazwa):
   os.makedirs(kat,exist_ok=True)
   m='<link rel="manifest" href="manifest.json"><link rel="icon" href="ikona.png"><link rel="apple-touch-icon" href="ikona.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="'+nazwa+'"><meta name="robots" content="noindex"><meta name="theme-color" content="#171113"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">\n'
@@ -35,4 +37,4 @@ def wydaj(kat,nazwa):
   open(kat+'/manifest.json','w').write(json.dumps(j,ensure_ascii=False,indent=1)+'\n')
   shutil.copy('pwa/sw.js',kat+'/offline.js')  # sw.js zostaje tylko dla telefonow z wersja 18 i 19
   if kat!='pwa':shutil.copy('pwa/ikona.png',kat+'/ikona.png')
-wydaj('pwa','Po drodze');wydaj('podglad','Próba 22')
+shutil.copytree('glos','pwa/glos',dirs_exist_ok=True);wydaj('pwa','Po drodze');wydaj('podglad','Próba 22')
