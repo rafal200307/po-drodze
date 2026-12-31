@@ -1,0 +1,17 @@
+{
+ "name": "Po drodze",
+ "short_name": "Po drodze",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#171113",
+ "theme_color": "#171113",
+ "icons": [
+  {
+   "src": "ikona.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

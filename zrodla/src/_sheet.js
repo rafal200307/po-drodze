@@ -1,0 +1,10 @@
+/* arkusz: własny parser formuł, bez eval */
+const val=(ref,seen=[])=>{if(seen.includes(ref))throw'#CYKL';const v=S.sheet[ref];if(v==null||v==='')return 0;if(v[0]!=='='){const n=num(v);return isNaN(n)?v:n}return calc(v.slice(1),[...seen,ref])};
+const calc=(f,seen)=>{const k=f.toUpperCase().match(/\d+(?:[.,]\d+)?|[A-ZŚ]+\d+|[A-ZŚĆ]+|[-+*/();:%]/g)||[];if(k.join('')!==f.toUpperCase().replace(/\s/g,''))throw'#BŁĄD';let i=0;const isR=t=>/^[A-Z]\d+$/.test(t||'');
+ const N=v=>{if(typeof v==='number')return v;throw'#TEKST'};
+ const args=()=>{const o=[];if(k[i++]!=='(')throw'#BŁĄD';while(k[i]!==')'){if(i>=k.length)throw'#BŁĄD';if(isR(k[i])&&k[i+1]===':'&&isR(k[i+2])){const[a,b]=[k[i],k[i+2]];i+=3;for(let c=a.charCodeAt();c<=b.charCodeAt();c++)for(let n=+a.slice(1);n<=Math.min(+b.slice(1),200);n++){const ref=String.fromCharCode(c)+n;if((S.sheet[ref]??'')!=='')o.push(val(ref,seen))}}else o.push(ex());if(k[i]===';')i++}i++;return o.filter(x=>typeof x==='number')};
+ const at=()=>{const t=k[i++];let v;if(t==='-')return-at();if(t==='('){v=ex();if(k[i++]!==')')throw'#BŁĄD'}else if(isR(t))v=N(val(t,seen));else if(/^\d/.test(t||''))v=num(t);else{const a=t&&args();if(t==='SUMA')v=a.reduce((x,y)=>x+y,0);else if(t==='ŚREDNIA'){if(!a.length)throw'#DZIEL/0';v=a.reduce((x,y)=>x+y,0)/a.length}else if(t==='MIN'||t==='MAX')v=a.length?Math[t.toLowerCase()](...a):0;else throw'#NAZWA'}while(k[i]==='%'){i++;v/=100}return v};
+ const mu=()=>{let v=at();while(k[i]==='*'||k[i]==='/'){const o=k[i++],w=at();if(o==='/'&&!w)throw'#DZIEL/0';v=o==='*'?v*w:v/w}return v};
+ const ex=()=>{let v=mu();while(k[i]==='+'||k[i]==='-'){const o=k[i++],w=mu();v=o==='+'?v+w:v-w}return v};const v=ex();if(i<k.length)throw'#BŁĄD';return v};
+const show=ref=>{try{const v=val(ref);return(S.sheet[ref]??'')===''?'':typeof v==='number'?nf(v,Number.isInteger(+v.toFixed(2))?0:2):v}catch(e){return typeof e==='string'?e:'#BŁĄD'}};
+const lastRow=()=>Math.max(6,...Object.keys(S.sheet).filter(k=>S.sheet[k]!=='').map(k=>+k.slice(1)));
