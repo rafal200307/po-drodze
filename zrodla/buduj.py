@@ -3,7 +3,7 @@ s=lambda n:open('src/'+n).read()
 old=s('_A.js')
 def cut(a,b): i=old.index(a);j=old.index(b,i);return old[i:j].rstrip()
 st='\n'.join([cut(' cell(v)',',xlsx:()')+',',cut(' aud(v)','\n offl()'),cut(' offl()','\n shopclr'),' '+cut('rate(v){','\n deaf('),cut(' deaf()','\n start()')]).replace('go(x.v)','A.go(x.v)')
-js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3_glos.js'),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
+js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
 import base64
 foto=base64.b64encode(open('src/gory.jpg','rb').read()).decode()
 h=f'''<!DOCTYPE html>
@@ -22,7 +22,17 @@ h=f'''<!DOCTYPE html>
 </script></body></html>
 '''
 open('index.html','w').write(h);open('/tmp/x.js','w').write('{'+js+'}')
-m='<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ikona.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Po drodze"><meta name="robots" content="noindex"><meta name="theme-color" content="#171113">\n'
-open('pwa/index.html','w').write(h.replace('<style>',m+'<style>',1))
-p='pwa/sw.js';t=open(p).read();open(p,'w').write(re.sub(r"po-drodze-\w+'","po-drodze-"+__import__('hashlib').sha256(h.encode()).hexdigest()[:10]+"'",t,count=1))
-p='pwa/manifest.json';t=open(p).read();open(p,'w').write(t.replace('#0f5c6e','#171113'))
+import hashlib,json,os,shutil
+CSP="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' data: blob: https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'"
+def wydaj(kat,nazwa):
+  os.makedirs(kat,exist_ok=True)
+  m='<link rel="manifest" href="manifest.json"><link rel="icon" href="ikona.png"><link rel="apple-touch-icon" href="ikona.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="'+nazwa+'"><meta name="robots" content="noindex"><meta name="theme-color" content="#171113"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="'+CSP+'">\n'
+  t=h.replace('<style>',m+'<style>',1).replace('<title>Po drodze: aplikacja','<title>'+nazwa,1)
+  open(kat+'/index.html','w').write(t)
+  w=int(re.search(r"WERSJA=(\d+)",t)[1])
+  open(kat+'/wersja.json','w').write(json.dumps({'w':w,'sha':hashlib.sha256(t.encode()).hexdigest()})+'\n')
+  j=json.load(open('pwa/manifest.json'));j['name']=j['short_name']=nazwa;j['background_color']=j['theme_color']='#171113'
+  open(kat+'/manifest.json','w').write(json.dumps(j,ensure_ascii=False,indent=1)+'\n')
+  shutil.copy('pwa/sw.js',kat+'/offline.js')  # sw.js zostaje tylko dla telefonow z wersja 18 i 19
+  if kat!='pwa':shutil.copy('pwa/ikona.png',kat+'/ikona.png')
+wydaj('pwa','Po drodze');wydaj('podglad','Próba 21')

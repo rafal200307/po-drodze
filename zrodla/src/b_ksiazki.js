@@ -1,7 +1,7 @@
 /* ===== Książki: porządek według autora i serii, odtwarzacz z zapamiętanym miejscem ===== */
 const KS={slucham:'Słucham',chce:'Do przeczytania',koniec:'Skończone'};let kt='slucham',kq2='',ksn=null;
 const ks=()=>S.ks??=[],ksi=i=>ks().find(x=>x.id===+i);
-const adb=async(m,f)=>{const d=await new Promise((ok,no)=>{const q=indexedDB.open('po-drodze-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});return new Promise((ok,no)=>{const t=d.transaction('a',m),q=f(t.objectStore('a'));t.oncomplete=()=>{ok(q?.result);d.close()};t.onerror=t.onabort=()=>{no(t.error);d.close()}})};
+const adb=async(m,f)=>{const d=await new Promise((ok,no)=>{const q=indexedDB.open(PRE+'po-drodze-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});return new Promise((ok,no)=>{const t=d.transaction('a',m),q=f(t.objectStore('a'));t.oncomplete=()=>{ok(q?.result);d.close()};t.onerror=t.onabort=()=>{no(t.error);d.close()}})};
 const czas=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=(s%3600)/60|0;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 const dlug=x=>(x.pl||[]).reduce((a,f)=>a+(f.d||0),0),uply=x=>(x.pl||[]).slice(0,x.ip||0).reduce((a,f)=>a+(f.d||0),0)+(x.poz||0),proc=x=>x.st==='koniec'?100:dlug(x)?Math.min(100,Math.round(uply(x)/dlug(x)*100)):0;
 const tomS=x=>x.s?x.s+(x.nr?', tom '+String(x.nr).replace('.',','):''):'';
