@@ -64,3 +64,6 @@ addEventListener('change',e=>{const i=e.target.id;if(i==='kaud'&&e.target.files.
 addEventListener('input',e=>{const i=e.target.id;if(i==='gsuw'){e.target.dataset.t=1;$('#gpos').textContent=czas(e.target.value)}if(i==='kq2'){kq2=e.target.value;$('#klis').innerHTML=listaK();hyd()}});
 const aczysc=()=>adb('readonly',s=>s.getAllKeys()).then(K=>{const U=new Set(ks().flatMap(x=>(x.pl||[]).map(p=>p.f))),z=K.filter(k=>!U.has(k));if(z.length)return adb('readwrite',s=>{z.forEach(k=>s.delete(k))})}).catch(()=>{});
 const dalejK=()=>{const x=ks().filter(y=>y.pl?.length&&y.st==='slucham'&&y.uz).sort((a,b)=>b.uz-a.uz)[0];return x?lin('ksiazka/'+x.id,'play','Słuchaj dalej',esc(x.t)+(proc(x)?', '+proc(x)+'%':'')):''};
+
+/* Książka i mikrofon nie działają razem na iPhonie. */
+aud0.addEventListener('play',()=>{if(V?.zywa){zakZ();toast('Zosia przestaje słuchać na czas książki')}});

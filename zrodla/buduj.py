@@ -7,7 +7,7 @@ import hashlib,json,os,base64
 GLOS=json.dumps([[n,os.path.getsize('glos/'+n),hashlib.sha256(open('glos/'+n,'rb').read()).hexdigest()] for n in['kod.js','silnik.wasm','gosia.bin']])
 b64=lambda n:base64.b64encode(open('src/zosia/'+n,'rb').read()).decode()
 ZI='const ZI='+json.dumps({**{k:'data:image/webp;base64,'+b64(k+'.webp') for k in['portret','a1','a2','a3','a4','a5','u1','u2','u3','oczy']},'gif':'data:image/gif;base64,'+b64('slucha.gif')})+';\n'
-js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),ZI+s('3c_usta.js'),s('3a_gosia.js').replace('@@GLOS@@',GLOS),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('e_kalendarz.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
+js='\n'.join([s('1_dane.js'),s('2_ekrany.js'),ZI+s('3c_usta.js'),s('3a_gosia.js').replace('@@GLOS@@',GLOS),s('3_glos.js').replace('/*ZOSIA*/',s('3b_zosia.js')),s('3d_tlo.js'),s('4_akcje.js').replace('/*STARE*/',st),s('5a_sklep.js'),s('5b_praca.js'),s('6_tabele.js'),s('7_narzedzia.js'),s('8_godziny.js'),s('9_hymer.js'),s('a_kopia.js'),s('b_ksiazki.js'),s('c_hodowla.js'),s('d_skroty.js'),s('e_kalendarz.js'),s('_tail.js').split('\n}\n')[0].rstrip().rstrip('}').rstrip() if False else s('_tail.js').replace('}\n</script></body></html>','').rstrip()])
 import base64
 foto=base64.b64encode(open('src/gory.jpg','rb').read()).decode()
 h=f'''<!DOCTYPE html>
@@ -18,7 +18,7 @@ h=f'''<!DOCTYPE html>
 <style>
 {s('styl.css').replace('@@FOTO@@',foto).replace('@@TLO@@',b64('tlo.jpg'))}</style></head><body>
 <div id="app"><main id="m"><p class="pad" style="padding-top:40px">Otwieram organizer…</p></main></div>
-<div id="toast" role="status"></div><button id="dod" data-a="add" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button><div id="grac" role="group" aria-label="Odtwarzacz"></div><nav id="nav" aria-label="Główne miejsca"></nav>
+<div id="toast" role="status"></div><button id="dod" data-a="add" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button><div id="zosp" role="group" aria-label="Rozmowa z Zosią"></div><div id="grac" role="group" aria-label="Odtwarzacz"></div><nav id="nav" aria-label="Główne miejsca"></nav>
 <script>
 {{
 {js}
