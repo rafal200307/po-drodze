@@ -26,7 +26,7 @@ const ustal=(p,q)=>{const M=S.mem.filter(x=>x.p===p),N=S.items.filter(x=>x.p===p
 const local=q=>{const t=norm(q),p=place(t)||S.talkP||'hymer',I=ideas(p),L=[...S.talk].reverse().find(m=>m.w!=='ja'&&m.tr==='online');S.talkP=p;
  if(/czemu|dlaczego|odrzuc|uzasadn/.test(t))return(L?'Bez modelu nie umiem tego uczciwie uzasadnić. Ostatnia odpowiedź online brzmiała: '+L.t:'Żadnego pomysłu nie odrzuciłam, tylko je odczytałam. Do uzasadnienia potrzebny jest model.')+' Mogę zostawić to na później: powiedz „zapisz pytanie”.';
  if(/porown|pomysl|lepsz/.test(t))return I.length<2?`W projekcie ${pn(p)} zapisane pomysły: ${I.length}. Do porównania potrzebuję dwóch. Powiedz: zapisz pomysł do Hymera, i jego treść.`:`Projekt ${pn(p)}. ${I.slice(0,3).map((x,i)=>['Pierwszy','Drugi','Trzeci'][i]+' pomysł: '+x.t+'. '+(x.x||'')).join(' ')} To Twoje zapiski obok siebie. Nie oceniam ich, bo offline nie mam modelu do rozmowy. ${maM()?'Jeśli chcesz oceny, powiedz: połącz online.':'Ocena będzie możliwa po podłączeniu Zosi online.'}`;
- const W=slowa(q,place(t)),R=W.length?szuk(W.join(' '),[...S.mem,...S.items.filter(x=>['note','idea','task'].includes(x.k)&&(x.s||0)<2),...S.ev.filter(e=>e.d>=T)],x=>x.t+' '+(x.x||'')):[];
+ const W=slowa(q,place(t)),R=W.length?szuk(W.join(' '),[...S.mem,...S.items.filter(x=>['note','idea','task'].includes(x.k)&&(x.s||0)<2),...S.ev.filter(e=>nastE(e,T))],x=>x.t+' '+(x.x||'')):[];
  if(R.length)return`Znalazłam w zapiskach: ${R.slice(0,3).map(x=>wpis(x)+(x.h?` Termin: ${nice(x.d)} o ${x.h}.`:'')).join(' ')}`;
  return'Nie mam tego w zapiskach, a offline nie mam modelu do swobodnej rozmowy.'+(maM()?' Do rozmowy powiedz: połącz online.':' Zosia online nie jest jeszcze podłączona.')};
 /* Pisanie w trybie lokalnym rozumie te same polecenia co głos. */
