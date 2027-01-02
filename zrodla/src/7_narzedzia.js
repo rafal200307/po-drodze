@@ -40,6 +40,7 @@ const NARZ={
  godziny:['cal','Godziny pracy','Praca',()=>gpl(T.slice(0,7))+': '+gsl(T.slice(0,7)).toLowerCase()],
  hodowla:['lisc','Rośliny i ryby','Hobby',()=>{const n=pilO().length;return n?'Do zrobienia: '+n:ho().length?'Wpisy: '+ho().length:'Zdjęcia, opieka, parametry wody'}],
  hymer:['van','Dziennik Hymera','Hobby',()=>hkm()?'Przebieg: '+kmf(hkm()):'Tankowania, przeglądy, postoje'],
+ noclegi:['namiot','Noclegi','Hobby',()=>noH()?'Ostatnio: '+noH().n:'Kempingi i miejsca dla kamperów na mapie'],
  pakuj:['box','Pakowanie','Hobby',()=>pak().length?'Listy: '+pak().length:'Gotowe listy przed wyjazdem'],
  shop:['cart','Zakupy','Dom',()=>zak().length?'Do kupienia: '+zak().length:'Lista jest pusta'],
  terminy:['folder','Terminy dokumentów','Dom',()=>{const x=terL()[0];return x?x.n+', '+zaile(x.d):'Ubezpieczenia, paszport, gwarancje'}],
