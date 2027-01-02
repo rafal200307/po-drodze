@@ -46,7 +46,7 @@ const NARZ={
  ksiazki:['book','Książki','Rozrywka',()=>ks().length?'Na półce: '+ks().length:'Audiobooki według autora i serii'],
  kalk:['kalk','Kalkulator',''],skaner:['scan','Skaner',''],tabele:['sheet','Tabele',''],dziennik:['note','Dziennik',''],skroty:['ext','Skróty',''],przekaz:['chat','Przekaż','']};
 const gdzie=k=>{const g=S.gn?.[k];return g===''||AR[g]?g:NARZ[k][2]},sekc=k=>gdzie(k)||'Narzędzia',narzM=a=>Object.keys(NARZ).filter(k=>gdzie(k)===a);
-const nakt=k=>k==='dziennik'?['dzien','']:['go',k],nrow=a=>narzM(a).map(k=>row(...nakt(k),NARZ[k][0],NARZ[k][1],NARZ[k][3]?.()||'')).join('');
+const nakt=k=>k==='dziennik'?['dzien','']:['go',k];
 const narz=()=>{const L=narzM('');return L.length?`<h2>Narzędzia</h2><div class="kaf4">${L.map(k=>{const[a,v0]=nakt(k);return`<button data-a="${a}" data-v="${v0}">${ic(NARZ[k][0])}<span>${NARZ[k][1]}</span></button>`}).join('')}</div>`:'<div style="height:64px"></div>'};
 PG.gdzie=()=>top('Gdzie co leży','Ustawienia')+`<div class="pad"><p class="soft">Wybierz miejsce dla każdego narzędzia.</p>${Object.keys(NARZ).map(k=>`<label for="gn_${k}">${NARZ[k][1]}</label><select id="gn_${k}" data-gn="${k}">${['',...Object.keys(AR)].map(a=>`<option value="${a}" ${a===gdzie(k)?'selected':''}>${a||'Ekran Dziś'}</option>`).join('')}</select>`).join('')}</div>`;
 addEventListener('change',e=>{const k=e.target.dataset?.gn;if(!k)return;const n=e.target.value;undoable(()=>{(S.gn??={})[k]=n},'przeniesienie');toast(`${NARZ[k][1]}: teraz ${n||'na ekranie Dziś'}`,1)});
