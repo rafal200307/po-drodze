@@ -13,7 +13,7 @@ const pryw=()=>D.groups.find(g=>g.id==='prywatne'||norm(g.n)==='prywatne')?.id,j
 const wsave=()=>{ulSync();wflush()};
 const wflush=()=>{if(!KLUCZ||!D)return wZap;const k=KLUCZ,t=JSON.parse(JSON.stringify(D));wZap=wZap.then(async()=>{try{const rec=await Crypt.enc(k,t),old=await wget('data');await wdb('readwrite',s=>{if(old)s.put(old,'data_prev');return s.put(rec,'data')})}catch{toast('Nie udało się zapisać danych Pracy. Zrób kopię i sprawdź wolne miejsce.')}});return wZap};
 /* Zmiana z możliwością cofnięcia. */
-const wz=(fn,l='')=>{const b=JSON.stringify(D);fn();wsave();undoL=l;undoFn=()=>{if(KLUCZ){D=JSON.parse(b);wyn=null;wsave()}}};
+const wz=(fn,l='')=>{const b=JSON.stringify(D);fn();wsave();undoL=l;undoT=Date.now();undoFn=()=>{if(KLUCZ){D=JSON.parse(b);wyn=null;wsave()}}};
 const uzup=d=>{const p=PUSTE();for(const k in p)d[k]??=p[k];for(const k in p.settings)d.settings[k]??=p.settings[k];if(!d.settings.prywatne){d.settings.prywatne=1;if(!d.groups.some(g=>norm(g.n)==='prywatne'))d.groups.unshift({id:'prywatne',n:'Prywatne'})}return d};
 /* Osoby wpisane wcześniej w „Po drodze” trafiają do sejfu i znikają z jawnego zapisu. */
 const przenies=()=>{if(!S.kon?.length&&!S.gr)return;const M={};for(const g of S.gr||[]){const o=D.groups.find(x=>norm(x.n)===norm(g.n));if(o)M[g.id]=o.id;else{M[g.id]=uid();D.groups.push({id:M[g.id],n:g.n})}}for(const k of S.kon||[]){const t=tele(k.tel),o=t&&D.customers.find(c=>c.phone===t);if(o)Object.assign(o,{company:o.company||k.f||null,email:o.email||k.m||null,note:o.note||k.x||null});else D.customers.push({id:uid(),name:k.n,phone:t,company:k.f||null,email:k.m||null,address:null,note:k.x||null,groups:(k.g||[]).map(g=>M[g]).filter(Boolean),createdAt:Date.now()})}S.kon=[];delete S.gr;undoFn=null;save();return wflush()};
