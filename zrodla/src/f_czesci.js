@@ -23,7 +23,7 @@ const czTxt=(k,c)=>`<textarea class="ctx" data-ctxt="${k}/${c.id}" rows="${Math.
 const czB=(k,c)=>`<section class="czc"><div class="hh"><h2>${esc(c.n)}</h2><button class="czm" data-a="go" data-v="czesc/${k}/${c.id}" aria-label="Ustawienia części: ${esc(c.n)}">${ic('gear')}</button></div>${{rub:czRub,tab:czTab,lis:czLis,txt:czTxt}[c.t](k,c)}${c.t==='rub'?czQ(k,c,'','Nowa rubryka'):''}</section>`;
 /* Kolejność: najpierw ułożona ręcznie, potem moje gotowe bloki, na końcu nowe części. */
 const czK=(k,B)=>{const z=czM(k),W=[...B.map(b=>b[0]),...z.c.map(c=>c.id)];return[...z.u.filter(i=>W.includes(i)),...W.filter(i=>!z.u.includes(i))]};
-const czDol=k=>`<div class="czd"><button class="alt add" data-a="go" data-v="nczesc/${k}">${ic('plus')} Dodaj część</button><button class="alt add" data-a="go" data-v="uloz/${k}">${ic('pen')} Ułóż stronę</button></div>`;
+const czDol=k=>`<div class="czd"><button class="alt add" data-a="go" data-v="nczesc/${k}">${ic('plus')} Dodaj część</button><button class="alt add" data-a="go" data-v="uloz/${k}">${ic('pen')} Ułóż stronę</button><button class="alt aib" data-a="go" data-v="czai/${k}">${ic('bubble')} Uzupełnij z AI lub z Notion</button></div>`;
 const czBl={};const strona=(k,B)=>{czBl[k]=B.map(b=>[b[0],b[1]]);const z=czM(k);return czK(k,B).filter(i=>!z.h.includes(i)).map(i=>typeof i==='number'?czB(k,z.c.find(c=>c.id===i)):B.find(b=>b[0]===i)[2]).join('')+czDol(k)};
 /* Gdy ktoś wejdzie w układanie bez otwarcia strony, buduję ją raz w tle, żeby znać gotowe bloki. */
 const czBloki=k=>{if(k[0]==='p')return PZAK.map(x=>['_'+x,'Zakładka: '+cap(x)]);if(!czBl[k]){const[a,b]=czG(k),r0=r,a0=arg;r=a;arg=b;try{PG[a]?.()}catch{}r=r0;arg=a0}return czBl[k]||[]};
